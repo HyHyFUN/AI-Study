@@ -66,3 +66,4 @@ Cột "ai gọi" trong log đổi thành `java-reviewer`. Khung chat chính ch�
 - Sửa một dòng trong `CLAUDE.md`, mở phiên mới và xem Claude thay đổi thế nào.
 - Dùng Plan mode để làm `DELETE /api/tasks/{id}`, sửa plan rồi mới cho chạy.
 - Tự viết một skill cho việc bạn hay lặp lại.
+- Note người khác đã chỉnh sửa file này.
