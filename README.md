@@ -1,6 +1,6 @@
 # Task API: dự án thực hành Claude Code
 
-Một REST API nhỏ (Java 8, Spring Boot 2.7) để quan sát cách Claude Code vận hành.
+Một REST API quản lý task viết bằng Java 8 và Spring Boot 2.7.
 
 ```
 mvn -q test            # chạy test
