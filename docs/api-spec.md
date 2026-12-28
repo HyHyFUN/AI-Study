@@ -7,4 +7,4 @@
 | POST | `/api/tasks` | Tạo task, `title` bắt buộc, tối đa 100 ký tự, trả 201 | Xong |
 | PUT | `/api/tasks/{id}/complete` | Đánh dấu hoàn thành. Gọi lại nhiều lần vẫn trả 200. Không có thì trả 404 | Xong |
 | DELETE | `/api/tasks/{id}` | Xóa task, trả 204. Không có thì trả 404 | Xong |
-| GET | `/api/tasks/count` | Trả số lượng task, dạng `{"count": 3}` | Chưa làm |
+| GET | `/api/tasks/count` | Trả số lượng task, dạng `{"count": 3}` | Xong |

@@ -31,6 +31,10 @@ public class TaskRepository {
         return new ArrayList<>(tasks.values());
     }
 
+    public int count() {
+        return tasks.size();
+    }
+
     public Optional<Task> markDone(Long id) {
         return Optional.ofNullable(tasks.computeIfPresent(id,
                 (key, task) -> new Task(task.getId(), task.getTitle(), true)));
