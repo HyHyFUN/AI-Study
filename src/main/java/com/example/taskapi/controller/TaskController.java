@@ -1,6 +1,7 @@
 package com.example.taskapi.controller;
 
 import com.example.taskapi.dto.CreateTaskRequest;
+import com.example.taskapi.dto.TaskCountResponse;
 import com.example.taskapi.dto.TaskResponse;
 import com.example.taskapi.service.TaskService;
 import org.springframework.http.HttpStatus;
@@ -31,6 +32,11 @@ public class TaskController {
     @GetMapping
     public List<TaskResponse> getAll() {
         return taskService.getAll().stream().map(TaskResponse::from).collect(Collectors.toList());
+    }
+
+    @GetMapping("/count")
+    public TaskCountResponse count() {
+        return new TaskCountResponse(taskService.count());
     }
 
     @GetMapping("/{id}")

@@ -106,4 +106,18 @@ class TaskControllerTest {
         mockMvc.perform(delete("/api/tasks/1")).andExpect(status().isNoContent());
         mockMvc.perform(delete("/api/tasks/1")).andExpect(status().isNotFound());
     }
+
+    @Test
+    void count_existingTasks_returns200() throws Exception {
+        given(taskService.count()).willReturn(3);
+
+        mockMvc.perform(get("/api/tasks/count"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("{\"count\":3}", true));
+    }
+
+    @Test
+    void count_unsupportedMethod_returns405() throws Exception {
+        mockMvc.perform(post("/api/tasks/count")).andExpect(status().isMethodNotAllowed());
+    }
 }

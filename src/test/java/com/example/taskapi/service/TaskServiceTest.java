@@ -81,4 +81,28 @@ class TaskServiceTest {
 
         assertThatThrownBy(() -> taskService.delete(created.getId())).isInstanceOf(TaskNotFoundException.class);
     }
+
+    @Test
+    void count_noTasks_returnsZero() {
+        assertThat(taskService.count()).isZero();
+    }
+
+    @Test
+    void count_afterCreateCompleteAndDelete_countsRemainingTasks() {
+        Task completed = taskService.create("Learn Claude");
+        Task deleted = taskService.create("Learn Spring");
+        taskService.create("Learn Java");
+        taskService.complete(completed.getId());
+        taskService.delete(deleted.getId());
+
+        assertThat(taskService.count()).isEqualTo(2);
+    }
+
+    @Test
+    void count_afterFailedDelete_staysUnchanged() {
+        taskService.create("Learn Claude");
+
+        assertThatThrownBy(() -> taskService.delete(99L)).isInstanceOf(TaskNotFoundException.class);
+        assertThat(taskService.count()).isEqualTo(1);
+    }
 }

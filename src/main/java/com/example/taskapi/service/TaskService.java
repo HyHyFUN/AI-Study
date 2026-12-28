@@ -28,6 +28,10 @@ public class TaskService {
         return taskRepository.findAll();
     }
 
+    public int count() {
+        return taskRepository.count();
+    }
+
     public Task complete(Long id) {
         return taskRepository.markDone(id).orElseThrow(() -> new TaskNotFoundException(id));
     }
