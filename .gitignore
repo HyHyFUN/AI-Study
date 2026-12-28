@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.env
+.claude/logs/
+.claude/settings.local.json
+reports/
